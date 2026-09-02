@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mente Regenerada — Audiobook | Oferta Única</title>
+<meta name="description" content="Como reverter a exaustão mental e retomar o controle em 21 dias — agora em áudio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-void:#0a0510;
+    --bg-panel:#160b26;
+    --bg-panel-2:#1d0f30;
+    --line-purple: rgba(168,85,247,.28);
+    --line-gold: rgba(212,175,55,.4);
+    --gold-1:#f3d98b;
+    --gold-2:#c99a3c;
+    --violet:#9b5cf6;
+    --violet-soft:#c9aef7;
+    --ink:#e7e0f2;
+    --ink-dim:#a99bc4;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 50% -10%, rgba(124,58,237,.25), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 90% 30%, rgba(124,58,237,.12), transparent 55%),
+      var(--bg-void);
+    color:var(--ink);
+    font-family:'Inter', system-ui, sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:'Cormorant Garamond', Georgia, serif;}
+  .gold-text{
+    background:linear-gradient(180deg, var(--gold-1), var(--gold-2));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .container{max-width:1040px; margin:0 auto; padding:0 24px;}
+  .container-narrow{max-width:760px; margin:0 auto; padding:0 24px;}
+
+  /* Barra de urgência fixa */
+  .urgency-bar{
+    position:sticky; top:0; z-index:50;
+    background:#050208;
+    border-bottom:1px solid var(--line-gold);
+    color:var(--gold-1);
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-align:center;
+    padding:11px 16px;
+    font-weight:600;
+  }
+  .urgency-bar svg{vertical-align:-2px; margin-right:6px;}
+
+  section{padding:76px 0;}
+  @media(max-width:640px){ section{padding:52px 0;} }
+
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:.12em;
+    color:var(--gold-1);
+    font-weight:600;
+    margin-bottom:14px;
+  }
+
+  h1.hero-title{
+    font-size:clamp(30px, 5vw, 48px);
+    line-height:1.18;
+    font-weight:600;
+    text-align:center;
+    margin:0 0 22px;
+  }
+  h1.hero-title .line1{
+    display:block;
+    text-transform:uppercase;
+    letter-spacing:.01em;
+    background:linear-gradient(180deg, var(--gold-1), var(--gold-2));
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    color:var(--gold-1);
+    margin-bottom:6px;
+    text-shadow:0 2px 18px rgba(212,175,55,.25);
+  }
+  h1.hero-title .line-mid{
+    display:block;
+    color:#fff;
+  }
+  h1.hero-title .line2{
+    display:block;
+    text-transform:uppercase;
+    color:var(--violet-soft);
+    margin-top:10px;
+    text-shadow:0 2px 18px rgba(155,92,246,.3);
+  }
+
+  .lede{
+    text-align:center;
+    color:var(--ink-dim);
+    font-size:17px;
+    max-width:620px;
+    margin:0 auto 40px;
+  }
+
+  /* Video placeholder */
+  .video-frame{
+    border:1px solid var(--line-purple);
+    background:linear-gradient(180deg, var(--bg-panel), #0d0618);
+    border-radius:6px;
+    aspect-ratio:16/9;
+    max-width:700px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    box-shadow:0 0 0 1px rgba(0,0,0,.4), 0 30px 60px -20px rgba(124,58,237,.25);
+    overflow:hidden;
+  }
+  .video-frame::before{
+    content:"";
+    position:absolute; inset:0;
+    background:radial-gradient(circle at 50% 40%, rgba(124,58,237,.18), transparent 60%);
+    pointer-events:none;
+  }
+  .video-placeholder{ text-align:center; }
+  .play-btn{
+    width:64px; height:64px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #f3d98b, #c99a3c 70%);
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 18px;
+    box-shadow:0 8px 24px rgba(201,154,60,.35);
+  }
+  .video-placeholder p.label{
+    font-family:'Cormorant Garamond', serif;
+    font-size:19px; font-weight:600;
+    color:var(--gold-1);
+    margin:0 0 8px;
+  }
+  .video-placeholder p.hint{
+    font-size:13px; color:var(--ink-dim); margin:0;
+  }
+  .video-caption{
+    text-align:center; font-size:13.5px; color:var(--ink-dim);
+    margin-top:16px;
+  }
+  iframe.video-embed{ width:100%; height:100%; border:0; display:block; }
+
+  /* Botões dourados (padrão único para todos os CTAs) */
+  .btn-gold{
+    display:block;
+    text-align:center;
+    max-width:460px;
+    margin:0 auto;
+    background:linear-gradient(180deg, var(--gold-1), var(--gold-2));
+    color:#1a0f00;
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    font-size:22px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    padding:18px 32px;
+    border-radius:999px;
+    text-decoration:none;
+    border:1px solid rgba(255,235,180,.6);
+    box-shadow:0 16px 34px -12px rgba(201,154,60,.55), inset 0 1px 0 rgba(255,255,255,.4);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-gold:hover{ transform:translateY(-2px); box-shadow:0 20px 40px -12px rgba(201,154,60,.65), inset 0 1px 0 rgba(255,255,255,.4); }
+  .btn-gold.btn-hero{ font-size:19px; max-width:420px; margin:40px auto 14px; padding:16px 28px; }
+
+  .cta-micro{
+    text-align:center; font-size:12.5px; color:var(--ink-dim); letter-spacing:.02em;
+  }
+  .cta-micro span{ margin:0 8px; color:var(--line-gold); }
+
+  hr.divider{
+    border:none; border-top:1px solid rgba(168,85,247,.18);
+    max-width:900px; margin:56px auto;
+  }
+
+  h2.section-title{
+    font-family:'Cormorant Garamond', serif;
+    font-size:clamp(24px, 3.4vw, 32px);
+    font-weight:600;
+    text-align:center;
+    margin:0 0 40px;
+  }
+  h2.section-title .dim,
+  .checklist-title .dim{
+    background:linear-gradient(180deg, var(--gold-1), var(--gold-2));
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    color:var(--gold-1);
+    text-transform:uppercase;
+    font-weight:700;
+  }
+
+  /* Sinais grid */
+  .signs-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:14px;
+    max-width:900px; margin:0 auto 34px;
+  }
+  @media(max-width:640px){ .signs-grid{ grid-template-columns:1fr; } }
+  .sign-card{
+    display:flex; gap:12px; align-items:flex-start;
+    border:1px solid var(--line-purple);
+    background:rgba(124,58,237,.05);
+    border-radius:6px;
+    padding:16px 18px;
+    font-size:14.5px;
+    color:#d8cfe8;
+  }
+  .sign-card .x{
+    color:#e0668a; font-weight:700; margin-top:1px; flex-shrink:0;
+  }
+  .signs-note{
+    text-align:center; max-width:640px; margin:0 auto;
+    color:var(--ink-dim); font-size:15.5px;
+  }
+
+  /* Produto */
+  .product-grid{
+    display:grid; grid-template-columns:340px 1fr; gap:56px; align-items:center;
+    max-width:940px; margin:0 auto;
+  }
+  @media(max-width:800px){ .product-grid{ grid-template-columns:1fr; gap:36px; } }
+
+  .cover-img-wrap{
+    border-radius:14px;
+    padding:6px;
+    background:linear-gradient(180deg, rgba(212,175,55,.5), rgba(155,92,246,.4));
+    box-shadow:0 30px 70px -30px rgba(124,58,237,.6);
+  }
+  .cover-img{
+    display:block;
+    width:100%;
+    height:auto;
+    border-radius:10px;
+  }
+
+  .checklist-eyebrow{ font-size:12.5px; letter-spacing:.12em; color:var(--gold-1); font-weight:600; margin-bottom:10px; }
+  .checklist-title{
+    font-family:'Cormorant Garamond', serif;
+    font-size:clamp(24px,3.2vw,30px); font-weight:600; line-height:1.2; margin:0 0 24px;
+  }
+
+  ul.tracks{ list-style:none; margin:0; padding:0; }
+  ul.tracks li{
+    display:flex; gap:10px; align-items:flex-start;
+    font-size:15px; color:#d8cfe8;
+    padding:9px 0;
+  }
+  ul.tracks li .check{ color:#7dd3a8; flex-shrink:0; margin-top:2px; }
+
+  /* Benefícios */
+  .benefits-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:18px;
+    max-width:900px; margin:0 auto;
+  }
+  @media(max-width:640px){ .benefits-grid{ grid-template-columns:1fr; } }
+  .benefit-card{
+    border:1px solid var(--line-gold);
+    background:linear-gradient(160deg, rgba(124,58,237,.10), rgba(10,5,16,.4));
+    border-radius:8px;
+    padding:24px 26px;
+  }
+  .benefit-card .icon{ color:var(--gold-1); margin-bottom:14px; }
+  .benefit-card h4{
+    font-family:'Cormorant Garamond', serif;
+    font-size:19px; font-weight:700; margin:0 0 8px; color:#fff;
+  }
+  .benefit-card p{ font-size:14px; color:var(--ink-dim); margin:0; }
+
+  /* Depoimentos */
+  .testi-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:16px;
+    max-width:960px; margin:0 auto;
+  }
+  @media(max-width:800px){ .testi-grid{ grid-template-columns:1fr; } }
+  .testi-card{
+    border:1px solid var(--line-gold);
+    background:rgba(124,58,237,.05);
+    border-radius:8px;
+    padding:22px 22px 20px;
+  }
+  .stars{ color:var(--gold-1); font-size:14px; letter-spacing:2px; margin-bottom:12px; }
+  .testi-card p.quote{ font-size:14px; color:#d8cfe8; margin:0 0 16px; }
+  .testi-card p.name{ font-size:13px; color:var(--gold-1); font-weight:600; margin:0; }
+
+  /* FAQ */
+  .faq{ max-width:720px; margin:0 auto; }
+  details.faq-item{
+    border:1px solid var(--line-purple);
+    border-radius:6px;
+    background:rgba(124,58,237,.04);
+    padding:16px 20px;
+    margin-bottom:12px;
+  }
+  details.faq-item summary{
+    cursor:pointer; list-style:none;
+    font-family:'Cormorant Garamond', serif;
+    font-size:17px; font-weight:700; color:var(--gold-1);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  details.faq-item summary::-webkit-details-marker{ display:none; }
+  details.faq-item summary .chev{ transition:transform .2s ease; color:#8a7aa8; }
+  details.faq-item[open] summary .chev{ transform:rotate(45deg); }
+  details.faq-item p{ font-size:14px; color:var(--ink-dim); margin:12px 0 2px; }
+
+  footer{
+    text-align:center; padding:44px 24px 60px;
+    font-size:12.5px; color:#5f5378;
+  }
+  footer p{ margin:4px 0; }
+
+  @media (prefers-reduced-motion: no-preference){
+    .fade-up{ opacity:0; transform:translateY(14px); animation:fadeUp .7s ease forwards; }
+    .fade-up.d1{ animation-delay:.08s; }
+    .fade-up.d2{ animation-delay:.18s; }
+    .fade-up.d3{ animation-delay:.30s; }
+    @keyframes fadeUp{ to{ opacity:1; transform:translateY(0); } }
+  }
+</style>
+</head>
+<body>
+
+<!-- Barra de urgência -->
+<div class="urgency-bar">
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+  OFERTA ÚNICA — SOME AO SAIR DESTA PÁGINA
+</div>
+
+<!-- HERO -->
+<section style="padding-top:64px;">
+  <div class="container-narrow">
+    <p class="eyebrow fade-up" style="text-align:center;">Espere! Sua compra ainda não terminou</p>
+    <h1 class="hero-title serif fade-up d1">
+      <span class="line1">Sua mente exausta</span>
+      <span class="line-mid">não precisa de mais um livro.</span>
+      <span class="line2">Ela precisa de 21 dias.</span>
+    </h1>
+    <p class="lede fade-up d2">
+      Assista ao vídeo abaixo antes de fechar esta página. Em poucos minutos você vai entender por que descansar não resolveu — e o que realmente reverte a exaustão mental.
+    </p>
+
+    <div class="video-frame fade-up d3" id="videoFrame">
+      <div class="video-placeholder" id="videoPlaceholder">
+        <div class="play-btn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#241505"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <p class="label serif">Espaço reservado para o seu vídeo</p>
+        <p class="hint">Cole o link do seu vídeo na constante VIDEO_URL, no final do arquivo</p>
+      </div>
+    </div>
+
+    <a href="https://pay.kiwify.com.br/coN3V78" class="btn-gold btn-hero serif">Sim, quero regenerar minha mente</a>
+    <p class="cta-micro">Acesso imediato <span>•</span> Garantia de 7 dias <span>•</span> Pagamento único</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SINAIS -->
+<section>
+  <div class="container">
+    <h2 class="section-title serif">Você reconhece <span class="dim">algum destes sinais?</span></h2>
+    <div class="signs-grid">
+      <div class="sign-card"><span class="x">✕</span> Dorme 8 horas e acorda como se não tivesse dormido</div>
+      <div class="sign-card"><span class="x">✕</span> Lê a mesma frase três vezes e não absorve nada</div>
+      <div class="sign-card"><span class="x">✕</span> Irritação curta com quem você mais ama</div>
+      <div class="sign-card"><span class="x">✕</span> Fim de semana inteiro só para recarregar — e não basta</div>
+      <div class="sign-card"><span class="x">✕</span> Cansaço que café nenhum resolve mais</div>
+      <div class="sign-card"><span class="x">✕</span> A sensação de estar sempre atrasado com a própria vida</div>
+    </div>
+    <p class="signs-note">Não é preguiça. Não é falta de disciplina. É o seu cérebro operando em déficit — e ele só se recupera com um protocolo, não com força de vontade.</p>
+  </div>
+</section>
+
+<!-- PRODUTO -->
+<section>
+  <div class="container">
+    <div class="product-grid">
+      <div class="cover-img-wrap">
+        <img src="capa-mente-regenerada-audiobook.png" alt="Mente Regenerada — Audiobook: como reverter a exaustão mental e retomar o controle em 21 dias" class="cover-img">
+      </div>
+
+      <div>
+        <p class="checklist-eyebrow">O que você recebe</p>
+        <h3 class="checklist-title serif">Mente Regenerada — <span class="dim">Audiobook completo</span></h3>
+        <ul class="tracks">
+          <li><span class="check">✓</span> Faixa 1 — O diagnóstico honesto: por que sua mente travou</li>
+          <li><span class="check">✓</span> Faixa 2 — O ciclo da exaustão e como quebrá-lo em 72 horas</li>
+          <li><span class="check">✓</span> Faixa 3 — Higiene mental: os 5 vazamentos de energia invisíveis</li>
+          <li><span class="check">✓</span> Faixa 4 — Protocolo de sono profundo (áudio guiado)</li>
+          <li><span class="check">✓</span> Faixa 5 — Foco blindado: 90 minutos que valem por 8 horas</li>
+          <li><span class="check">✓</span> Faixa 6 — Emoções sob controle sem se anestesiar</li>
+          <li><span class="check">✓</span> Faixa 7 — O plano de 21 dias, dia a dia, sem enrolação</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section>
+  <div class="container">
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <h4 class="serif">Clareza mental de volta</h4>
+        <p>Pare de acordar cansado e recupere o foco que a rotina roubou de você.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 1110 4a6.5 6.5 0 0010 10.5z"/></svg></div>
+        <h4 class="serif">Noites que realmente descansam</h4>
+        <p>Protocolos de desaceleração para desligar a mente acelerada antes de dormir.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
+        <h4 class="serif">Energia estável o dia todo</h4>
+        <p>Sem os picos e quedas que fazem você render só até as 14h.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/></svg></div>
+        <h4 class="serif">12 minutos por dia</h4>
+        <p>Ouça no trânsito, na academia ou lavando louça. Zero tempo extra na agenda.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section>
+  <div class="container">
+    <h2 class="section-title serif">Quem já ouviu, <span class="dim">voltou a funcionar</span></h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Na primeira semana eu já dormia sem ficar rolando na cama. No dia 21 eu tinha minha cabeça de volta."</p>
+        <p class="name">Carla M.</p>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Ouvia no carro indo trabalhar. Simples e direto. Parei de terminar o dia com a cabeça fervendo."</p>
+        <p class="name">Rodrigo T.</p>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Eu achava que era depressão. Era exaustão. O protocolo de sono sozinho já valeu o valor."</p>
+        <p class="name">Juliana P.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="oferta" style="padding-top:16px;">
+  <div class="container-narrow">
+    <a href="https://pay.kiwify.com.br/coN3V78" class="btn-gold serif">Quero meu acesso por R$ 20</a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="container">
+    <h2 class="section-title serif">Perguntas <span class="dim">frequentes</span></h2>
+    <div class="faq">
+      <details class="faq-item" open>
+        <summary>Preciso ler alguma coisa? <span class="chev">+</span></summary>
+        <p>Não. É 100% em áudio, narrado do início ao fim. O checklist em PDF é apenas um apoio opcional.</p>
+      </details>
+      <details class="faq-item">
+        <summary>E se eu não gostar? <span class="chev">+</span></summary>
+        <p>Você tem 7 dias de garantia incondicional. Pede o reembolso e devolvemos tudo, sem perguntas.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Essa oferta aparece de novo depois? <span class="chev">+</span></summary>
+        <p>Não. Este preço existe apenas nesta página, agora, junto da sua compra atual.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Mente Regenerada — Audiobook. Todos os direitos reservados.</p>
+  <p>Este conteúdo é educacional e não substitui acompanhamento médico ou psicológico.</p>
+</footer>
+
+<script>
+  // ===== CONFIGURAÇÃO DO VÍDEO =====
+  // Cole aqui o link do seu vídeo (YouTube ou Vimeo). Deixe "" para manter o placeholder.
+  const VIDEO_URL = "";
+
+  function toEmbedUrl(url){
+    try{
+      const u = new URL(url);
+      if(u.hostname.includes('youtu')){
+        const id = u.hostname.includes('youtu.be')
+          ? u.pathname.slice(1)
+          : u.searchParams.get('v');
+        return `https://www.youtube.com/embed/${id}?rel=0`;
+      }
+      if(u.hostname.includes('vimeo')){
+        const id = u.pathname.split('/').filter(Boolean).pop();
+        return `https://player.vimeo.com/video/${id}`;
+      }
+    }catch(e){ /* URL inválida, ignora */ }
+    return null;
+  }
+
+  if (VIDEO_URL) {
+    const embed = toEmbedUrl(VIDEO_URL);
+    const frame = document.getElementById('videoFrame');
+    if (embed && frame) {
+      frame.innerHTML = `<iframe class="video-embed" src="${embed}" title="Vídeo" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    }
+  }
+
+  // Só um accordion aberto por vez no FAQ
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    item.addEventListener('toggle', ()=>{
+      if(item.open){
+        document.querySelectorAll('.faq-item').forEach(other=>{
+          if(other !== item) other.open = false;
+        });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
